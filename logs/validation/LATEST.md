@@ -1,16 +1,16 @@
 # Validation Report
 
-**Generated:** 2026-06-22T02:20:17.515Z
+**Generated:** 2026-12-29T00:39:33.805Z
 **Project:** SV2 Multi-Subject Lessons
-**Result:** 54/54 passed, 0 failed
+**Result:** 55/55 passed, 0 failed
 
 ## Summary
 
 | Status | Count |
 |--------|-------|
-| PASS | 54 |
+| PASS | 55 |
 | FAIL | 0 |
-| **Total** | **54** |
+| **Total** | **55** |
 
 ## Details
 
@@ -67,6 +67,7 @@
 | Validation directory | PASS | OK |
 | Hashes directory | PASS | OK |
 | Sessions directory | PASS | OK |
+| Static package and Surface pin | PASS | 208 files |
 | Manifest integrity | PASS | 3 subjects and 12 lessons registered |
 | SEO artifact coverage | PASS | 3 subject snapshots and 12 lesson snapshots covered |
 | Netlify TOML syntax | PASS | Subject and lesson redirect fallback syntax OK |

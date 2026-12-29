@@ -1,4 +1,8 @@
-# SV2 Science Lessons
+# BioSphere Kids · SV2
+
+[Review the candidate](https://6b3300bdb07eac3655ee240e--ariya-science.netlify.app/) · [Release notes](RELEASE-NOTES.md) · [Evidence and rollback](BLACKBOX.md)
+
+![Lesson library](docs/qualification/home1440.jpg)
 
 SV2 is a static lesson engine for elementary science and social-studies learning surfaces. The current surface includes six original science lessons plus expanded geography and history lesson tracks, SEO snapshots, agent-readable source posture, and a bounded in-browser assistant layer.
 
@@ -6,18 +10,30 @@ SV2 is a static lesson engine for elementary science and social-studies learning
 
 - GitHub: `https://github.com/Apotheosys1982/SV2`
 - Default branch: `main`
-- Local checkout: `/Users/johnbarros/Documents/Codex/SV2`
+- Use Node 22.12 or later and Python 3.
 
 ## Run Locally
 
 ```bash
-python3 -m http.server 8899
+npm ci --ignore-scripts
+npm run build
+python3 -m http.server 8272 --bind 127.0.0.1 -d dist
 ```
 
 Open:
 
 ```bash
-http://127.0.0.1:8899/index.html
+http://127.0.0.1:8272/index.html
+```
+
+Run the browser checks from a second shell with Chrome installed. Worksheet checks also need Poppler. Model tests require a separate explicit opt-in described in BLACKBOX.md.
+
+```sh
+node tests/coordinator.mjs
+node tests/guide.cjs
+node tests/interaction.cjs
+node tests/reader.cjs
+node tests/worksheets.cjs
 ```
 
 ## Project CLI

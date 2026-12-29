@@ -1,6 +1,6 @@
 # SEO Generation Report
 
-**Generated:** 2026-06-22T02:20:04.863Z
+**Generated:** 2026-12-28T22:02:03.101Z
 **Base URL:** https://ariya-science.netlify.app
 
 ## Lesson Snapshots
@@ -31,7 +31,7 @@
 ## Sitemap
 
 - **File:** sitemap.xml
-- **URLs:** 16 (root + 3 subjects + 12 lessons)
+- **URLs:** 40 (root + 3 subjects + 12 lessons + source documents)
 
 ## Robots
 

@@ -1,0 +1,11 @@
+{
+  "owner": "Apotheosys1982/barros-surface",
+  "tag": "v0.1.0",
+  "source": "src/",
+  "files": {
+    "components.jsx": "56822bdfc5a0e3ed36596e7fce08a976977987d58a3ae02ac040638442a9a286",
+    "patterns.css": "bba0f603d05ffbe54add501fd2d276e6b6815d9a0b0f487e7fba7e664bfaa553",
+    "tokens.css": "221d452ae822cec7b5f0f55e0d3901268e74daf7b9f0bdee5d83432cef88d788",
+    "workspace.css": "272e83cfe91a28fad7993e2076a621ecb01cfa217459ae80873e11ea44a90173"
+  }
+}

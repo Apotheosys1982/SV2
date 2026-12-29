@@ -486,6 +486,18 @@ function buildSitemap(lessons, subjects) {
     '  </url>',
   ];
 
+  // Additional routes in the deployed assistant snapshot.
+  const sources = [
+    ['llms.txt', '0.9'], ['source-manifest.json', '0.9'],
+    ['lessons/manifest.json', '0.95'], ['answer-pack.json', '0.85'],
+    ...Object.keys(readJson(path.join(ROOT, 'docs/qualification/production.json')))
+      .filter(route => route.startsWith('okf/')).sort().map(route => [route, route === 'okf/index.md' ? '0.95' : '0.8']),
+  ];
+  for (const [route, priority] of sources) {
+    if (!fs.existsSync(path.join(ROOT, route))) throw new Error('Missing source ' + route);
+    lines.push('  <url>', `    <loc>${BASE_URL}/${route}</loc>`, '    <changefreq>monthly</changefreq>', `    <priority>${priority}</priority>`, '  </url>');
+  }
+
   subjects.forEach((subject) => {
     const subjectUrl = `${BASE_URL}/subject/${subject.id}`;
     lines.push('  <url>');
@@ -788,12 +800,12 @@ function main() {
   try {
     const sitemapXml = buildSitemap(lessons, subjects);
     fs.writeFileSync(SITEMAP_FILE, sitemapXml, 'utf-8');
-    const urlCount = lessons.length + subjects.length + 1;
+    const urlCount = sitemapXml.split('<loc>').length - 1;
     console.log(`  ✓ sitemap.xml (${urlCount} URLs)`);
     reportLines.push('## Sitemap');
     reportLines.push('');
     reportLines.push(`- **File:** sitemap.xml`);
-    reportLines.push(`- **URLs:** ${urlCount} (root + ${subjects.length} subjects + ${lessons.length} lessons)`);
+    reportLines.push(`- **URLs:** ${urlCount} (root + ${subjects.length} subjects + ${lessons.length} lessons + source documents)`);
     reportLines.push('');
   } catch (err) {
     console.error('  ✗ sitemap.xml FAILED:', err.message);

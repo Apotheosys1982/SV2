@@ -1,12 +1,12 @@
 # SV2 Project State
 
 **Project:** BioSphere Kids / SV2 Science Lessons  
-**Current state:** Static JSON lesson engine with six lessons, agent-operated image workflow, SEO snapshots, print assets, validation, hashes, and receipts  
-**Last updated:** 2026-06-11
+**Current state:** Static JSON lesson engine with 12 lessons across three subjects, agent-operated image workflow, SEO snapshots, print assets, validation, hashes, and receipts
+**Last updated:** 2026-12-28
 
 ## Current Architecture
 
-SV2 is a lightweight static site that publishes elementary science lessons from structured JSON objects. The visible site is one browser shell; the product system is the repeatable production loop around it:
+SV2 is a lightweight static site that publishes elementary science, geography and history lessons from structured JSON objects. The visible site is one browser shell; the product system is the repeatable production loop around it:
 
 ```text
 Lesson JSON -> Manifest -> Browser Renderer -> Print CSS -> SEO Snapshots -> Sitemap/Routes -> Validation -> Checkpoint Receipt
@@ -22,7 +22,7 @@ Core files:
 
 - `index.html` is the single-page lesson renderer.
 - `lessons/manifest.json` is the lesson registry and default selector.
-- `lessons/lesson-01.json` through `lessons/lesson-06.json` are the current lesson objects.
+- `lessons/lesson-01.json` through `lessons/lesson-06.json` cover science. Geography and history use their own ID prefixes.
 - `lessons/lesson_template.json` is the scaffold used by `scripts/create_lesson.js`.
 - `assets/images/` contains local print PNG assets.
 - `assets/source-images/` can cache selected screen sources for imagegen conversion.
@@ -33,7 +33,7 @@ Core files:
 - `scripts/` contains lesson creation, image candidate search, print-asset preparation, SEO generation, validation, hashing, receipts, and checkpoint tooling.
 - `logs/` contains validation, hash, and receipt artifacts.
 
-No bundler, framework, database, login system, or runtime AI API is required for the core product.
+The browser guide uses esbuild during packaging. Lessons need no account or remote inference service. See [the candidate evidence](BLACKBOX.md).
 
 ## Current Lesson Inventory
 
@@ -45,8 +45,14 @@ No bundler, framework, database, login system, or runtime AI API is required for
 | `lesson-04` | The Water Cycle | 5 | present | water cycle lesson with cached source-image workflow |
 | `lesson-05` | Trees | 5 | present | tree structure and benefits lesson |
 | `lesson-06` | Habitats | 5 | present | habitat comparison lesson |
+| `geography-01` | Maps & Globes | 5 | present | geography |
+| `geography-02` | Landforms & Bodies of Water | 5 | present | geography |
+| `geography-03` | Regions & Communities | 5 | present | geography |
+| `history-01` | History Detectives | 5 | present | history |
+| `history-02` | Rivers, Cities & Early America | 5 | present | history |
+| `history-03` | American Independence & World Ideas | 5 | present | history |
 
-The manifest registers six lessons and defaults to `lesson-01`.
+The home page opens the library. The manifest keeps `lesson-01` as the default lesson.
 
 ## Renderer Contract
 
@@ -141,8 +147,8 @@ node scripts/generate_seo.js
 
 Generated outputs:
 
-- `seo-snapshots/lesson-01.html` through `seo-snapshots/lesson-06.html`
-- `sitemap.xml` with root plus six clean lesson URLs
+- `seo-snapshots/lesson-01.html` through `seo-snapshots/lesson-06.html`, plus six social studies and three subject snapshots
+- `sitemap.xml` with root plus 12 lesson and three subject URLs
 - `robots.txt` pointing at the sitemap
 - `_redirects` with explicit Netlify rewrite rules
 - `SEO_GENERATION_REPORT.md`

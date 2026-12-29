@@ -218,9 +218,11 @@ function checkSyntax(options = {}) {
     .filter((file) => file.endsWith('.js'))
     .sort();
 
-  const results = scripts.map((script) => {
-    const relPath = `scripts/${script}`;
-    const result = run(process.execPath, ['--check', path.join(SCRIPTS_DIR, script)], {
+  const sources = [...scripts.map(name => 'scripts/' + name), 'script.js', 'library.js',
+    ...['guide','tests'].flatMap(dir=>fs.readdirSync(path.join(ROOT,dir))
+      .filter(name=>/\.[cm]js$/.test(name)).map(name=>dir+'/'+name))];
+  const results = sources.map((relPath) => {
+    const result = run(process.execPath, ['--check', path.join(ROOT, relPath)], {
       cwd: ROOT,
       capture: true,
     });

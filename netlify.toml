@@ -13,3 +13,14 @@
   to = "/seo-snapshots/:id.html"
   status = 200
   force = true
+
+[build]
+  command = "node scripts/package-site.js"
+  publish = "dist"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(self), on-device-speech-recognition=(self), geolocation=()"

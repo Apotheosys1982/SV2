@@ -1,0 +1,170 @@
+[
+  {
+    "file": "geography-01-student.pdf",
+    "sha256": "6a2c68472d113cc96e1886ceae339e2a652eeba86d5eb0047026c072bf2acf03",
+    "pages": 6,
+    "wordsOutside30pt": 0,
+    "art": 6
+  },
+  {
+    "file": "geography-01-teacher.pdf",
+    "sha256": "650d945c25f7ac48fe4a544463289c119893a91c40d63697f42bdfc76c7b9c98",
+    "pages": 6,
+    "wordsOutside30pt": 0,
+    "art": 6
+  },
+  {
+    "file": "geography-02-student.pdf",
+    "sha256": "149ff2d56c421f36d420b2a562aceccd529c0117d9222d5fd86cb76ff58294c8",
+    "pages": 6,
+    "wordsOutside30pt": 0,
+    "art": 6
+  },
+  {
+    "file": "geography-02-teacher.pdf",
+    "sha256": "1224b2cd9d0295a67cf6346a13c0c4030175b05ee6ed73c1e71c4ed5c9aca90d",
+    "pages": 6,
+    "wordsOutside30pt": 0,
+    "art": 6
+  },
+  {
+    "file": "geography-03-student.pdf",
+    "sha256": "1c2af50d212808fc029745cdf31b8152776266da0283abe7a0e804ebebe47061",
+    "pages": 6,
+    "wordsOutside30pt": 0,
+    "art": 6
+  },
+  {
+    "file": "geography-03-teacher.pdf",
+    "sha256": "6a4bf6c879b125035374351e162c03b333eb96a48727176ff5f4a191923c5431",
+    "pages": 6,
+    "wordsOutside30pt": 0,
+    "art": 6
+  },
+  {
+    "file": "history-01-student.pdf",
+    "sha256": "adb79e7dda6836b5eb27125b048d7e5a551d641977d852dc141c94553e87f4f5",
+    "pages": 6,
+    "wordsOutside30pt": 0,
+    "art": 6
+  },
+  {
+    "file": "history-01-teacher.pdf",
+    "sha256": "33173f7d739222ae61bcb16d95e93468e1f34ebffd0a14b201f967411decea8a",
+    "pages": 6,
+    "wordsOutside30pt": 0,
+    "art": 6
+  },
+  {
+    "file": "history-02-student.pdf",
+    "sha256": "bbd6973ca37e551bd1c980b38cfa460d90caff86491c078da39a9dc895103528",
+    "pages": 6,
+    "wordsOutside30pt": 0,
+    "art": 6
+  },
+  {
+    "file": "history-02-teacher.pdf",
+    "sha256": "f45d3f236fa1f6dd23e808bb79a9a72bbd9907ea7caa6b3928f361510ed8929d",
+    "pages": 6,
+    "wordsOutside30pt": 0,
+    "art": 6
+  },
+  {
+    "file": "history-03-student.pdf",
+    "sha256": "dcfd05248a8066333c2605c6f43e5a95d70ecdffa1d7d79601e5443f7c64866a",
+    "pages": 6,
+    "wordsOutside30pt": 0,
+    "art": 6
+  },
+  {
+    "file": "history-03-teacher.pdf",
+    "sha256": "50ae5ede7288bcb62ddcc7c2d1404b578bd479e22e4f0071d10ec5fcd14ef266",
+    "pages": 6,
+    "wordsOutside30pt": 0,
+    "art": 6
+  },
+  {
+    "file": "lesson-01-student.pdf",
+    "sha256": "0d429be9bd0f564c4f3ac06373c7a875612a04a4651f8096ff5932dd42991c8a",
+    "pages": 6,
+    "wordsOutside30pt": 0,
+    "art": 6
+  },
+  {
+    "file": "lesson-01-teacher.pdf",
+    "sha256": "617f83b3aab2e547a6ec83dc2c3c148212ad379370c0b79f8b71c2fc719747c7",
+    "pages": 6,
+    "wordsOutside30pt": 0,
+    "art": 6
+  },
+  {
+    "file": "lesson-02-student.pdf",
+    "sha256": "7a0945bfd66abfb0d7cf6ccc438d05f760fcef80bcf2b76bf891c5628f728972",
+    "pages": 6,
+    "wordsOutside30pt": 0,
+    "art": 6
+  },
+  {
+    "file": "lesson-02-teacher.pdf",
+    "sha256": "45822d31da7231642f267578d90d7fbea0d428a3b6e5db7ed4eb3099a06a1479",
+    "pages": 7,
+    "wordsOutside30pt": 0,
+    "art": 6
+  },
+  {
+    "file": "lesson-03-student.pdf",
+    "sha256": "98027602fc97a8bcffe41bb881fd232a1bc06d06f9eb0d938fa1e6b090c53af6",
+    "pages": 6,
+    "wordsOutside30pt": 0,
+    "art": 6
+  },
+  {
+    "file": "lesson-03-teacher.pdf",
+    "sha256": "79db58878f2b7b7356fcad588bd55a09dcaa96635110c00461f2b5f02e5ad51f",
+    "pages": 7,
+    "wordsOutside30pt": 0,
+    "art": 6
+  },
+  {
+    "file": "lesson-04-student.pdf",
+    "sha256": "624dd433404aa9c8711691019ba9b69dd22d77e0f5e860345c20c504537f7641",
+    "pages": 6,
+    "wordsOutside30pt": 0,
+    "art": 6
+  },
+  {
+    "file": "lesson-04-teacher.pdf",
+    "sha256": "993e1baec0a9b0e0d76df96afdbe1217706eb79191d32023d4dc3ca27ca7b85b",
+    "pages": 7,
+    "wordsOutside30pt": 0,
+    "art": 6
+  },
+  {
+    "file": "lesson-05-student.pdf",
+    "sha256": "057a3b3c4c6cea75306f1bde9900def1f2df39fdf0d9c95ad823f9999ec7eb92",
+    "pages": 6,
+    "wordsOutside30pt": 0,
+    "art": 6
+  },
+  {
+    "file": "lesson-05-teacher.pdf",
+    "sha256": "4caf6d41774d6b14c1dc81e3147bad643fa0aef14b3ace5d3a27974a8c43988e",
+    "pages": 7,
+    "wordsOutside30pt": 0,
+    "art": 6
+  },
+  {
+    "file": "lesson-06-student.pdf",
+    "sha256": "dbfbee53727e99f945580700dcc07b72ac56ff3fc1b1abb2766ad8ba52325885",
+    "pages": 6,
+    "wordsOutside30pt": 0,
+    "art": 6
+  },
+  {
+    "file": "lesson-06-teacher.pdf",
+    "sha256": "b55fa1dcab175a51d28ec00cbd03e830214ab72839c3d5586bba98b6422b8b03",
+    "pages": 7,
+    "wordsOutside30pt": 0,
+    "art": 6
+  }
+]

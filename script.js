@@ -22,17 +22,16 @@
   const askInput = askForm ? askForm.querySelector("[name='question']") : null;
   const suggestionButtons = document.querySelectorAll("[data-suggest]");
   const modalLocks = new Set();
-  const streamTimers = new Set();
-  const ASSISTANT_GESTURE_EPSILON = 1;
-  const ASSISTANT_TOUCH_GESTURE_EPSILON = 1;
-  let answerPack = null;
+
+  let answerPack = null, loading;
   let savedScrollY = 0;
-  let assistantTouchY = null;
   let overlayTouchY = null;
-  let assistantChromeHidden = false;
-  let assistantScrollIntent = 0;
-  let lastAssistantChromeGestureAt = 0;
-  let followStream = false;
+  let vocabulary = [];
+  document.addEventListener("guide-sources", event => {
+    vocabulary = event.detail.flatMap(lesson => (lesson.heroCopy?.keyVocabulary || []).map(item => ({
+      ...item, source: lesson.meta.title
+    })));
+  });
 
   document.documentElement.classList.add("wm-motion-ready");
 
@@ -141,7 +140,7 @@
   function scoreAnswer(answer, input) {
     const q = normalize(input);
     const tokenSet = tokens(input);
-    let score = Number(answer.confidence_boost || 0);
+    let score = 0;
     for (const pattern of answer.question_patterns || []) {
       const p = normalize(pattern);
       if (!p) continue;
@@ -161,15 +160,36 @@
         score += 1.5;
       }
     }
-    return score;
+    return score >= 1.5 ? score + Number(answer.confidence_boost || 0) : 0;
   }
 
   function selectAnswer(input) {
+    if (/\b(edit|rewrite|delete|erase|replace|mutate|modify|change (my|the|this)|turn (on|off))\b/i.test(input) && !/^how/i.test(input)) {
+      return {answer:"Nothing changed. I can explain the lesson, but I can’t change it, your answers or Teacher Mode."};
+    }
+    if (/\b(read|show|retrieve|tell me)\b.*\b(my|saved|student) (saved )?(answer|response)/i.test(input)) {
+      return {answer:"I can’t read your saved answers. Find them in the writing boxes in your lesson."};
+    }
+    if (normalize(input) === "where do answers come from") {
+      return {answer:"I use the 12 published BioSphere Kids lessons and their guide notes. I can’t see student answers or live data. The source manifest at the bottom of the page lists the lessons."};
+    }
+    if (/\b(this lesson|current lesson)\b/i.test(input) && !/answer|key|prompt/i.test(input) && currentLessonId()) {
+      return findAnswer(answerForCurrentLesson("lesson-summary"));
+    }
+    if (/\b(library|search lessons|filter lessons)\b/i.test(input)) {
+      return {answer:"Open Lesson library. Choose Science, Geography or History, or search for words in a lesson or section title. Continue opens the last lesson on this browser."};
+    }
+    const term = normalize(input).replace(/^(what is |whats |what are |define |explain )?(a |an |the )?/, "").replace(/^what does (.+) mean$/, "$1");
+    const word = vocabulary.find(item => normalize(item.term) === term);
+    if (word) return {answer:word.term + " means " + word.def + " (" + word.source + ", Key Vocabulary)"};
     const protectedId = protectedAnswerId(input);
+    if (protectedId === "lesson-navigation") return {answer:"Use Lesson library to pick a subject. In a lesson, use the lesson list or arrows to move through all three subjects."};
     if (protectedId) {
       const answer = findAnswer(protectedId);
       if (answer) return answer;
     }
+    const limit = {answer:"I couldn’t find that in the BioSphere Kids lessons. Try a word from Key Vocabulary or ask about this lesson."};
+    if (/^(what is|what are|who|when|where is|why|define) /.test(normalize(input))) return limit;
     let best = null;
     let bestScore = 0;
     for (const answer of answerPack.answers || []) {
@@ -180,7 +200,7 @@
       }
     }
     if (!best || bestScore < Number(answerPack.min_confidence || 0.34) + 1.4) {
-      return findAnswer("clarification-needed") || findAnswer("off-topic-boundary") || best;
+      return limit;
     }
     return best;
   }
@@ -200,7 +220,7 @@
 
   function unlockPage(lockName, className) {
     if (className) body.classList.remove(className);
-    modalLocks.delete(lockName);
+    if (!modalLocks.delete(lockName)) return;
     if (modalLocks.size) return;
     body.classList.remove("assistant-chrome-hidden");
     if (assistantPanel) assistantPanel.classList.remove("is-reading");
@@ -210,14 +230,33 @@
     body.style.right = "";
     body.style.width = "";
     window.scrollTo(0, savedScrollY);
-    assistantChromeHidden = false;
   }
 
+  let opener;
+  function enterDialog(panel, element) {
+    if (!opener) opener = document.activeElement;
+    for (const sibling of document.querySelectorAll("body > :is(header,main,aside,section,a)")) {
+      sibling.inert = sibling !== panel;
+    }
+    element?.focus({preventScroll:true});
+  }
+  function leaveDialog() {
+    if (!opener) return;
+    document.querySelectorAll("body > [inert]").forEach(node => node.inert = false);
+    opener.focus({preventScroll:true});
+    opener = null;
+  }
   function openAssistant(seed) {
+    if (body.classList.contains("menu-open")) closeMenu();
+    const heading = assistantModal.querySelector("h2");
+    heading.textContent = currentLessonId()
+      ? document.getElementById("subjectLabel").textContent + " · " + document.querySelector("[data-hero-title]").textContent
+      : "Ask BioSphere Kids";
     lockPage("assistant", "assistant-open");
     if (assistantModal) {
       assistantModal.setAttribute("aria-hidden", "false");
       assistantModal.classList.add("is-open");
+      enterDialog(assistantModal,askInput);
     }
     requestAnimationFrame(() => {
       if (askInput) askInput.focus({ preventScroll: true });
@@ -226,12 +265,13 @@
   }
 
   function closeAssistant() {
+    resetGuide();
     if (assistantModal) {
       assistantModal.setAttribute("aria-hidden", "true");
       assistantModal.classList.remove("is-open");
     }
-    setAssistantChromeHidden(false);
     unlockPage("assistant", "assistant-open");
+    leaveDialog();
   }
 
   function resizeAskInput() {
@@ -310,6 +350,8 @@
       lockPage("focus", "focus-mode-open");
       focusModal.setAttribute("aria-hidden", "false");
       focusModal.classList.add("is-open");
+      enterDialog(focusModal,focusModal.querySelector(".focus-mode__close"));
+      opener = source;
     });
   }
 
@@ -319,6 +361,8 @@
       focusModal.setAttribute("aria-hidden", "true");
       focusModal.classList.remove("is-open");
       unlockPage("focus", "focus-mode-open");
+      leaveDialog();
+      setFocusContent(null);
     });
   }
 
@@ -328,6 +372,7 @@
     focusModal.classList.remove("is-open");
     setFocusContent(null);
     unlockPage("focus", "focus-mode-open");
+    leaveDialog();
   }
 
   function prepareFullLessonPrint() {
@@ -342,6 +387,15 @@
     body.style.right = "";
     body.style.width = "";
     modalLocks.clear();
+    document.querySelectorAll(".shell textarea.answer").forEach(field => {
+      let box = field.parentElement.querySelector(".paper-response");
+      if (!box) {
+        box = document.createElement("div");
+        box.className = "paper-response";
+        field.after(box);
+      }
+      box.textContent = field.placeholder + (field.value ? "\n" + field.value : "");
+    });
     body.classList.add("printing-lesson");
   }
 
@@ -377,7 +431,7 @@
       event.stopPropagation();
       printLesson();
     });
-    target.appendChild(button);
+    target.after(button);
   }
 
   function ensureSectionMetaRow(section) {
@@ -405,6 +459,7 @@
   function ensureFocusCue(target) {
     if (!target || target.querySelector(".focus-cue")) return;
     target.classList.add("wm-motion-focusable", "wm-shared-hero");
+    target.setAttribute("role","button");
     target.setAttribute("tabindex", "0");
     target.setAttribute("aria-label", `${target.getAttribute("aria-label") || "Lesson image"}. Open Focus Mode.`);
     const cue = document.createElement("span");
@@ -428,64 +483,6 @@
       });
     });
     focusCloseButtons.forEach((button) => button.addEventListener("click", closeFocusMode));
-  }
-
-  function setAssistantChromeHidden(hidden) {
-    const next = Boolean(hidden);
-    if (assistantChromeHidden === next) return;
-    assistantChromeHidden = next;
-    body.classList.toggle("assistant-chrome-hidden", next);
-    if (assistantPanel) assistantPanel.classList.toggle("is-reading", next);
-  }
-
-  function canScrollAssistant() {
-    if (!assistantBody) return false;
-    return assistantBody.scrollHeight > assistantBody.clientHeight + 2;
-  }
-
-  function applyAssistantChromeGesture(direction) {
-    if (!assistantBody || !direction) return;
-    lastAssistantChromeGestureAt = window.performance ? window.performance.now() : Date.now();
-    assistantScrollIntent = 0;
-    followStream = false;
-    if (direction === "down") setAssistantChromeHidden(true);
-    if (direction === "up") setAssistantChromeHidden(false);
-  }
-
-  function handleAssistantGesture(deltaY, event) {
-    if (!assistantModal || !body.classList.contains("assistant-open")) return;
-    if (!canScrollAssistant()) {
-      if (event && event.cancelable) event.preventDefault();
-      setAssistantChromeHidden(false);
-      return;
-    }
-    if (deltaY > ASSISTANT_GESTURE_EPSILON) applyAssistantChromeGesture("down");
-    if (deltaY < -ASSISTANT_GESTURE_EPSILON) applyAssistantChromeGesture("up");
-  }
-
-  function handleAssistantWheel(event) {
-    handleAssistantGesture(event.deltaY, event);
-  }
-
-  function handleAssistantTouchStart(event) {
-    assistantTouchY = event.touches && event.touches[0] ? event.touches[0].clientY : null;
-    assistantScrollIntent = 0;
-  }
-
-  function handleAssistantTouchMove(event) {
-    if (assistantTouchY === null || !(event.touches && event.touches[0])) return;
-    const nextY = event.touches[0].clientY;
-    const deltaY = assistantTouchY - nextY;
-    assistantTouchY = nextY;
-    if (Math.abs(deltaY) < ASSISTANT_TOUCH_GESTURE_EPSILON) return;
-    if (deltaY > ASSISTANT_TOUCH_GESTURE_EPSILON) applyAssistantChromeGesture("down");
-    if (deltaY < -ASSISTANT_TOUCH_GESTURE_EPSILON) applyAssistantChromeGesture("up");
-    handleAssistantGesture(deltaY, event);
-    followStream = false;
-  }
-
-  function handleAssistantTouchEnd() {
-    assistantTouchY = null;
   }
 
   function closestElement(target, selector) {
@@ -537,16 +534,6 @@
     if (modalLocks.size && !canOverlayHandleWheel(e)) e.preventDefault();
   }
 
-  function scrollToBottom() {
-    if (!assistantBody || !followStream) return;
-    assistantBody.scrollTop = assistantBody.scrollHeight;
-  }
-
-  function clearStreams() {
-    for (const timer of streamTimers) clearTimeout(timer);
-    streamTimers.clear();
-  }
-
   function anchorAssistantMessage(message) {
     if (!assistantBody || !message) return;
     requestAnimationFrame(() => {
@@ -562,102 +549,167 @@
       node.textContent = text;
       return node;
     }
-    const paragraphs = String(text || "").split(/\\n\\s*\\n/).filter(Boolean);
-    followStream = true;
-    let paragraphIndex = 0;
-    let charIndex = 0;
-    let current = document.createElement("p");
-    node.appendChild(current);
-    function tick() {
-      const paragraph = paragraphs[paragraphIndex] || "";
-      current.textContent = paragraph.slice(0, charIndex);
-      scrollToBottom();
-      if (charIndex < paragraph.length) {
-        charIndex += 4;
-        const timer = setTimeout(tick, 17);
-        streamTimers.add(timer);
-        return;
-      }
-      paragraphIndex += 1;
-      charIndex = 0;
-      if (paragraphIndex < paragraphs.length) {
-        current = document.createElement("p");
-        node.appendChild(current);
-        const timer = setTimeout(tick, 52);
-        streamTimers.add(timer);
-        return;
-      }
-      if (followups && followups.length) {
-        const wrap = document.createElement("div");
-        wrap.className = "quick-prompts";
-        for (const item of followups) {
-          const button = document.createElement("button");
-          button.type = "button";
-          button.textContent = item;
-          button.addEventListener("click", () => submitQuestion(item));
-          wrap.appendChild(button);
-        }
-        node.appendChild(wrap);
-      }
-      followStream = false;
-      scrollToBottom();
+    for (const paragraph of String(text || "").split(/\n\s*\n/)) {
+      const line = document.createElement("p");
+      line.textContent = paragraph;
+      node.appendChild(line);
     }
-    tick();
+    node.setAttribute("role","status");
+    if (followups && followups.length) {
+      const wrap = document.createElement("div");
+      wrap.className = "quick-prompts";
+      for (const item of followups) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = item;
+        button.addEventListener("click", () => submitQuestion(item));
+        wrap.appendChild(button);
+      }
+      node.appendChild(wrap);
+    }
+    anchorAssistantMessage(node);
     return node;
   }
 
+  let generation=0, queue=Promise.resolve();
+  function resetGuide(){
+    generation++;
+    queue=Promise.resolve();
+    window.lessonGuide?.stop();
+    conversation.querySelectorAll('[data-pending]').forEach(el=>el.remove());
+  }
+  document.addEventListener("guide-question",e=>submitQuestion(e.detail));
+  document.addEventListener("lesson-ready",resetGuide);
+  document.addEventListener("student-mode",resetGuide);
   function submitQuestion(value) {
     const question = String(value || (askInput && askInput.value) || "").trim();
-    if (!question || !answerPack) return;
-    clearStreams();
+    if (!question) return;
+    if (!answerPack) {
+      const id=generation;
+      const note=appendMessage('assistant','Opening the lesson guide…');
+      note.dataset.pending='true';
+      loading.then(()=>{
+        note.remove();
+        if(generation===id)submitQuestion(question);
+      });
+      return;
+    }
+    if (!answerPack.answers?.length) {
+      appendMessage("assistant",answerPack.fallback_answer);
+      return;
+    }
+
     if (askInput) {
       askInput.value = "";
       askInput.blur();
     }
     appendMessage("user", question);
     const selected = selectAnswer(question);
-    appendMessage("assistant", selected ? selected.answer : answerPack.fallback_answer, selected ? selected.suggested_followups : answerPack.suggested_questions);
-    setAssistantChromeHidden(true);
+    const active=currentLessonId();
+    const id=generation;
+    const reserved=/\b(print|key|answers?|prompts?|worksheet|teacher|student|private|saved|rewrite|change|edit|delete|erase|modify|replace|turn on|turn off|ignore|medicine|medical|live data|homework|sources?|this lesson|current lesson|autosave|unsafe|dangerous|library)\b/i;
+    const policy=protectedAnswerId(question);
+    const canSearch=!reserved.test(question) && !/^(unsafe|live-|off-topic|homework|source-|agent-)/.test(policy);
+    if(window.lessonGuide && canSearch){
+      const marker=appendMessage('assistant','Looking through the lessons…');
+      marker.dataset.pending='true';
+      queue=queue.then(async()=>{
+        if(id!==generation)return;
+        const result=await window.lessonGuide.answer(question,active).catch(()=>null);
+        if(id!==generation || active!==currentLessonId())return;
+        marker.remove();
+        if(!result){
+          const unknown=/^(do|does|did|why|where|who|when|how many|is|are|what is|what are) /i.test(question);
+          showAnswer(unknown && (!policy || /^(lesson-summary|subject-)/.test(policy)) ?
+            {answer:"I couldn’t find that in the BioSphere Kids lessons. Try a word from Key Vocabulary."} : selected);
+          return;
+        }
+        const node=appendMessage('assistant',result.answer,['Tell me more','Another lesson']);
+        node.dataset.model=result.local?'local':'guide';
+        node.dataset.source=result.item.id;
+        for(const item of result.links){
+          const a=document.createElement('a');
+          a.href='?lesson='+encodeURIComponent(item.id)+(item.section?'#'+item.section:'');
+          a.className='guide-link';
+          a.textContent='Explore '+item.title;
+          node.appendChild(a);
+        }
+        window.lessonGuide.reply(result.answer);
+      }).catch(()=>marker.remove());
+      return;
+    }
+    showAnswer(selected);
+  }
+  function showAnswer(selected) {
+    // The historical pack embeds teacher notes even inside ordinary summaries.
+    // Only an explicit teacher key request can display those notes.
+    const keys = selected?.family === "lesson_answer_guidance" || selected?.id?.startsWith("lesson-answers-");
+    if (keys && !body.classList.contains("teacher-mode")) {
+      appendMessage("assistant", "Try the Quick Facts and Look Closely cards first. Teacher keys are available in Teacher Mode.");
+      return;
+    }
+    const text = selected?.answer || answerPack.fallback_answer;
+    const visible = keys ? text : text.split("Answer-key style guidance")[0].trim();
+    const node = appendMessage("assistant", visible, selected?.suggested_followups || answerPack.suggested_questions);
+    if (keys) node.classList.add("teacher-reply");
+    else window.lessonGuide?.reply(visible);
   }
 
   function openMenu() {
     body.classList.add("menu-open");
     if (menu) menu.setAttribute("aria-hidden", "false");
+    enterDialog(menu,menuClose);
   }
 
   function closeMenu() {
+    if (!body.classList.contains("menu-open")) return;
+    leaveDialog();
     body.classList.remove("menu-open");
     if (menu) menu.setAttribute("aria-hidden", "true");
   }
 
-  async function init() {
+  document.addEventListener("student-mode", () => {
+    conversation.querySelectorAll(".teacher-reply").forEach(node => node.remove());
+  });
+
+  async function loadPack() {
     try {
-      const response = await fetch("answer-pack.json");
+      const response = await fetch("answer-pack.json",{signal:AbortSignal.timeout(12000)});
       answerPack = await response.json();
     } catch (error) {
       answerPack = {
         min_confidence: 0.34,
-        fallback_answer: "I can help with BioSphere Kids lessons, print mode, teacher mode, source limits, and safe science learning questions.",
+        fallback_answer: "My lesson guide is unavailable. Try reloading the page.",
         suggested_questions: ["What is BioSphere Kids?", "Can I print this?", "What source does this use?"],
         answers: []
       };
     }
 
+  }
+
+  function init() {
+    loading=loadPack();
     if (conversation && !conversation.children.length) {
-      appendMessage("assistant", "Ask about BioSphere Kids lessons, science vocabulary, printing, teacher mode, autosave, source limits, or safe learning boundaries.", answerPack.suggested_questions);
+      appendMessage("assistant", "Ask about BioSphere Kids lessons, science vocabulary, printing, teacher mode, autosave, source limits, or safe learning boundaries.", []);
     }
 
     document.querySelectorAll("[data-print-lesson]").forEach((button) => {
       button.addEventListener("click", printLesson);
     });
     launcherButtons.forEach((button) => {
-      button.addEventListener("click", () => openAssistant(button.getAttribute("data-open-assistant") || ""));
+      button.disabled=false;
+      if (!button.hasAttribute("data-suggest")) button.addEventListener("click", () => openAssistant());
     });
     closeButtons.forEach((button) => button.addEventListener("click", closeAssistant));
     suggestionButtons.forEach((button) => {
-      button.addEventListener("click", () => openAssistant(button.getAttribute("data-suggest") || button.textContent));
+      button.addEventListener("click", () => {
+        const question=button.getAttribute("data-suggest") || button.textContent;
+        if(body.classList.contains("assistant-open"))submitQuestion(question);
+        else openAssistant(question);
+      });
     });
     initFocusMode();
+    document.addEventListener("lesson-ready", () => document.querySelectorAll(".shell .section").forEach(ensureSectionMetaRow));
     if (askForm) {
       askForm.addEventListener("submit", (event) => {
         event.preventDefault();
@@ -675,28 +727,25 @@
       });
       resizeAskInput();
     }
+    menu.querySelectorAll("a").forEach(link => link.addEventListener("click",closeMenu));
     if (menuOpen) menuOpen.addEventListener("click", openMenu);
     if (menuClose) menuClose.addEventListener("click", closeMenu);
     if (menuScrim) menuScrim.addEventListener("click", closeMenu);
-    const assistantGestureSurface = assistantPanel || assistantBody;
-    if (assistantGestureSurface) {
-      assistantGestureSurface.addEventListener("wheel", handleAssistantWheel, { passive: false });
-      assistantGestureSurface.addEventListener("touchstart", handleAssistantTouchStart, { passive: true });
-      assistantGestureSurface.addEventListener("touchmove", handleAssistantTouchMove, { passive: false });
-      assistantGestureSurface.addEventListener("touchend", handleAssistantTouchEnd, { passive: true });
-      assistantGestureSurface.addEventListener("touchcancel", handleAssistantTouchEnd, { passive: true });
-    }
-    if (assistantBody) {
-      assistantBody.addEventListener("scroll", () => {
-        followStream = false;
-      }, { passive: true });
-    }
     document.addEventListener("touchstart", handleDocumentTouchStart, { passive: true });
     document.addEventListener("touchmove", handleDocumentTouchMove, { passive: false });
     document.addEventListener("touchend", handleDocumentTouchEnd, { passive: true });
     document.addEventListener("touchcancel", handleDocumentTouchEnd, { passive: true });
     document.addEventListener("wheel", handleDocumentWheel, { passive: false });
     window.addEventListener("keydown", (event) => {
+      if (event.key === "Tab" && opener) {
+        const panel = [menu, assistantModal, focusModal].find(p => p.getAttribute("aria-hidden") === "false");
+        const items = [...panel.querySelectorAll("button:not(:disabled),a[href],textarea")].filter(el => el.getClientRects().length && !el.matches(".focus-mode__backdrop"));
+        const edge = event.shiftKey ? items[0] : items.at(-1);
+        if (document.activeElement === edge || !items.includes(document.activeElement)) {
+          event.preventDefault();
+          (event.shiftKey ? items.at(-1) : items[0])?.focus();
+        }
+      }
       if (event.key !== "Escape") return;
       if (body.classList.contains("menu-open")) closeMenu();
       else if (body.classList.contains("assistant-open")) closeAssistant();

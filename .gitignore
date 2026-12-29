@@ -14,3 +14,8 @@ node_modules/
 dist/
 build/
 .netlify/
+
+# Published OKF recovery documentation belongs in clean checkouts.
+!okf/build/
+!okf/build/*.md
+/guide/generated/

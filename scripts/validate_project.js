@@ -440,6 +440,13 @@ function buildResults() {
     results.push({ relPath: dir.path, label: dir.label, status: exists ? 'PASS' : 'FAIL', detail: exists ? 'OK' : 'Directory not found' });
   });
 
+  try {
+    const files = require('./package-site.js').verify();
+    if (Object.keys(files).filter(name => name.startsWith('okf/')).length < 20) throw Error('Incomplete OKF');
+    results.push({label:'Static package and Surface pin',status:'PASS',detail:Object.keys(files).length + ' files'});
+  } catch (error) {
+    results.push({label:'Static package and Surface pin',status:'FAIL',detail:error.message});
+  }
   results.push(checkManifestIntegrity());
   results.push(checkSeoArtifacts());
   results.push(checkNetlifyToml());

@@ -1,0 +1,42 @@
+CognitionForge — Proprietary software and public inspection terms
+
+Copyright © 2026 John P. Barros III. All rights reserved.
+
+Scope
+
+These terms cover the original CognitionForge materials in which John P.
+Barros III holds rights, including the Cooperative Cognitive Runtime (CCR),
+source and object code, tests, examples, documentation and release packages.
+They also apply to copies of these materials bundled with another project.
+
+Public inspection
+
+You may inspect the public materials on GitHub, including during a hiring
+or portfolio review. Publication grants no additional permission to use
+the materials. These terms do not limit rights provided by applicable law,
+rights granted under the GitHub Terms of Service for public repositories
+(including on-platform viewing and forking), or a separate valid license.
+
+Permission required
+
+Outside those rights, you must obtain prior written permission from
+John P. Barros III before copying, installing, running, modifying, adapting,
+integrating, distributing, sublicensing, selling or providing access to
+the covered materials as a product or service. This applies to commercial
+and noncommercial uses, including internal company projects, prototypes,
+proofs of concept and evaluation deployments. Receiving a portfolio link,
+interviewing the author, downloading an archive or viewing installation
+instructions does not authorize reuse.
+
+Using a public application hosted by the rights holder through its intended
+interface does not grant permission to extract, repurpose or redistribute
+the underlying runtime. Third-party materials remain subject to their own
+terms. No rights are claimed here over third-party works or public facts.
+
+Permission requests
+
+Contact John P. Barros III through the CognitionForge repository at
+https://github.com/Apotheosys1982/barros-cognitionforge/issues/new
+with a brief description of the intended use. Do not include confidential
+information in a public issue. A request or the absence of a reply is not
+permission. Any permission is limited to the scope expressly granted.
