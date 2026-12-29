@@ -1,13 +1,14 @@
 {
   "name": "sv2-science-lessons",
-  "version": "0.1.0",
+  "version": "0.2.0-rc.1",
   "private": true,
-  "description": "Static science lesson engine with agent-operated validation, SEO, and checkpoint workflows.",
+  "description": "BioSphere Kids science, geography and history lesson engine with agent-operated validation, SEO, and checkpoint workflows.",
   "bin": {
     "sv2": "./scripts/sv2.js"
   },
   "scripts": {
     "sv2": "node scripts/sv2.js",
+    "build": "node scripts/package-site.js",
     "doctor": "node scripts/sv2.js doctor",
     "status": "node scripts/sv2.js status",
     "check:syntax": "node scripts/sv2.js check-syntax",
@@ -19,6 +20,16 @@
     "checkpoint": "node scripts/sv2.js checkpoint"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@barros/cooperative-runtime": "https://github.com/Apotheosys1982/barros-cognitionforge/releases/download/v0.1.0-rc.10/barros-cooperative-runtime-0.1.0-rc.10.tgz",
+    "@noble/hashes": "2.0.1",
+    "@wllama/wllama": "4.1.0",
+    "@wllama/wllama-compat": "4.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.66.0"
   }
 }

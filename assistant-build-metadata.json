@@ -1,0 +1,9 @@
+{
+  "builder": "tools/build-assistant.js",
+  "slug": "sv2-biosphere-kids",
+  "title": "BioSphere Kids Surface Assistant",
+  "source_directory": "assistants/sv2-biosphere-kids/public",
+  "output_directory": "dist/sv2-biosphere-kids",
+  "source_checksum": "66edaa79ee778f545b2aee2d9c75183e33a8ecded5cd519b692858d7f8d1d13d",
+  "deploy_authority": "generated-output-directory"
+}

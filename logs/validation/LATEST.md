@@ -1,16 +1,16 @@
 # Validation Report
 
-**Generated:** 2026-06-19T23:17:51.618Z
-**Project:** SV2 Science Lessons
-**Result:** 42/42 passed, 0 failed
+**Generated:** 2026-12-29T00:39:33.805Z
+**Project:** SV2 Multi-Subject Lessons
+**Result:** 55/55 passed, 0 failed
 
 ## Summary
 
 | Status | Count |
 |--------|-------|
-| PASS | 42 |
+| PASS | 55 |
 | FAIL | 0 |
-| **Total** | **42** |
+| **Total** | **55** |
 
 ## Details
 
@@ -41,6 +41,18 @@
 | Lesson contract: lessons/lesson-05.json | PASS | Schema, image queries, prompts, and local print assets OK |
 | Lesson JSON: lesson-06.json | PASS | Valid JSON |
 | Lesson contract: lessons/lesson-06.json | PASS | Schema, image queries, prompts, and local print assets OK |
+| Lesson JSON: geography-01.json | PASS | Valid JSON |
+| Lesson contract: lessons/geography-01.json | PASS | Schema, image queries, prompts, and local print assets OK |
+| Lesson JSON: geography-02.json | PASS | Valid JSON |
+| Lesson contract: lessons/geography-02.json | PASS | Schema, image queries, prompts, and local print assets OK |
+| Lesson JSON: geography-03.json | PASS | Valid JSON |
+| Lesson contract: lessons/geography-03.json | PASS | Schema, image queries, prompts, and local print assets OK |
+| Lesson JSON: history-01.json | PASS | Valid JSON |
+| Lesson contract: lessons/history-01.json | PASS | Schema, image queries, prompts, and local print assets OK |
+| Lesson JSON: history-02.json | PASS | Valid JSON |
+| Lesson contract: lessons/history-02.json | PASS | Schema, image queries, prompts, and local print assets OK |
+| Lesson JSON: history-03.json | PASS | Valid JSON |
+| Lesson contract: lessons/history-03.json | PASS | Schema, image queries, prompts, and local print assets OK |
 | Hash script | PASS | OK |
 | Validation script | PASS | OK |
 | Receipt script | PASS | OK |
@@ -55,6 +67,7 @@
 | Validation directory | PASS | OK |
 | Hashes directory | PASS | OK |
 | Sessions directory | PASS | OK |
-| Manifest integrity | PASS | 6 lessons registered |
-| SEO artifact coverage | PASS | 6 snapshots, sitemap URLs, and redirects covered |
-| Netlify TOML syntax | PASS | Redirect fallback syntax OK |
+| Static package and Surface pin | PASS | 208 files |
+| Manifest integrity | PASS | 3 subjects and 12 lessons registered |
+| SEO artifact coverage | PASS | 3 subject snapshots and 12 lesson snapshots covered |
+| Netlify TOML syntax | PASS | Subject and lesson redirect fallback syntax OK |

@@ -1,3 +1,5 @@
+<!doctype html>
+<html lang="en">
 <!-- ========================================= -->
 <!-- 🧠 HEAD LAYER — BIOSPHERE KIDS (V3 WHITE)  -->
 <!-- Website-first UI • Worksheet-at-print      -->
@@ -8,35 +10,36 @@
   <!-- ========================================= -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <title>BioSphere Kids — Plants & Animals (Printable Web Lesson)</title>
-  <meta name="description" content="A modern kids science lesson page that looks like a premium website, but prints as a clean worksheet." />
-  <link rel="icon" href="assets/images/ladybug.png" />
+  <title>BioSphere Kids — Science, Geography &amp; History</title>
+  <meta name="description" content="Explore science, geography and history with illustrated lessons and printable worksheets for grades 2–4." />
+  <link rel="icon" href="assets/icon-32.png" />
   <!-- ========================================= -->
 <!-- 🧲 OPEN GRAPH + TWITTER CARD              -->
 <!-- Ariya Science Live Deployment             -->
 <!-- ========================================= -->
 
-<link rel="canonical" href="https://ariya-science.netlify.app/?lesson=lesson-01" />
+<link rel="canonical" href="https://ariya-science.netlify.app/" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="BioSphere Kids" />
-<meta property="og:title" content="BioSphere Kids — Plants & Animals (Printable Web Lesson)" />
-<meta property="og:description" content="A modern kids science lesson page that looks like a premium website, but prints as a clean worksheet." />
-<meta property="og:url" content="https://ariya-science.netlify.app/?lesson=lesson-01" />
+<meta property="og:title" content="BioSphere Kids — Science, Geography &amp; History" />
+<meta property="og:description" content="Explore science, geography and history with illustrated lessons and printable worksheets for grades 2–4." />
+<meta property="og:url" content="https://ariya-science.netlify.app/" />
 
-<meta property="og:image" content="https://images.pexels.com/photos/247431/pexels-photo-247431.jpeg?auto=compress&cs=tinysrgb&w=1600" />
-<meta property="og:image:secure_url" content="https://images.pexels.com/photos/247431/pexels-photo-247431.jpeg?auto=compress&cs=tinysrgb&w=1600" />
-<meta property="og:image:width" content="1600" />
-<meta property="og:image:height" content="1067" />
-<meta property="og:image:alt" content="BioSphere Kids — Plants and Animals printable web lesson preview" />
+<meta property="og:image" content="https://ariya-science.netlify.app/assets/share.jpg" />
+<meta property="og:image:secure_url" content="https://ariya-science.netlify.app/assets/share.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="BioSphere Kids — Illustrated field guides for young explorers" />
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="BioSphere Kids — Plants & Animals (Printable Web Lesson)" />
-<meta name="twitter:description" content="A modern kids science lesson page that looks like a premium website, but prints as a clean worksheet." />
-<meta name="twitter:image" content="https://images.pexels.com/photos/247431/pexels-photo-247431.jpeg?auto=compress&cs=tinysrgb&w=1600" />
+<meta name="twitter:title" content="BioSphere Kids — Science, Geography &amp; History" />
+<meta name="twitter:description" content="Explore science, geography and history with illustrated lessons and printable worksheets for grades 2–4." />
+<meta name="twitter:image" content="https://ariya-science.netlify.app/assets/share.jpg" />
 <meta name="twitter:image:alt" content="BioSphere Kids lesson preview" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#0b513b" />
   <meta name="color-scheme" content="light" />
+
 
   <!-- ========================================= -->
   <!-- 🔤 FONTS                                  -->
@@ -1087,8 +1090,17 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
   }
 }
   </style>
+  <link rel="stylesheet" href="./motion/motion-tokens.css?v=20260621T040046Z" />
+  <link rel="stylesheet" href="./motion/view-transition-library.css?v=20260621T040046Z" />
+  <link rel="stylesheet" href="./motion/shared-element-library.css?v=20260621T040046Z" />
+  <link rel="stylesheet" href="styles.css?v=20260621T040046Z" />
 
   <!-- ✅ STOP HERE: HEAD + CSS layer only (waiting for Body instructions) -->
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="field.css">
+  <script src="library.js"></script>
 </head>
 
 <!-- ========================================= -->
@@ -1096,28 +1108,32 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
 <!-- Static site look • Prints as worksheet     -->
 <!-- ========================================= -->
 <body>
-  <main class="app" id="top">
-    <div class="shell">
+  <a class="skip no-print" href="#top">Skip to content</a>
+  <header class="mast no-print">
+    <a class="identity" href="./"><img src="assets/icon-180.png" width="42" height="42" alt="">BioSphere Kids</a>
+    <a href="./#library">Lesson library</a>
+  <div class="surface-runtime-controls no-print" aria-label="BioSphere Kids runtime controls">
+    <button class="menu-button" type="button" data-menu-open aria-label="Open BioSphere guide menu">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <button class="ask-launcher" disabled type="button" data-open-assistant aria-label="Ask BioSphere Kids">Ask the guide</button>
+  </div>
+
+  </header>
+  <main class="app" id="top" tabindex="-1">
+    <noscript>Open a reading collection without JavaScript. <a href="/subject/science">Science</a> · <a href="/subject/geography">Geography</a> · <a href="/subject/history">History</a></noscript>
+    <div id="home" hidden></div>
+    <p id="loading" role="status">Opening BioSphere Kids…</p>
+    <div class="shell" hidden>
 
       <!-- ========================================= -->
       <!-- 🧭 HEADER (SCREEN ONLY)                   -->
       <!-- - Static (NOT sticky)                     -->
       <!-- - Mobile: icon rail below brand/title     -->
       <!-- ========================================= -->
-      <div class="topbar no-print" role="banner">
-        <div class="brand">
-          <div class="logo" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M13 2 4 14h7l-1 8 10-12h-7l0-8Z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
-            </svg>
-          </div>
-
-          <div class="brand-text">
-            <h1>BioSphere Kids</h1>
-            <p>Plants + Animals • Printable Web Lesson</p>
-          </div>
-        </div>
-
+      <div class="topbar no-print" role="group" aria-label="Lesson controls">
         <div class="top-actions">
   <button id="teacherToggle" class="btn teacher-mode-btn" type="button" aria-pressed="false">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -1142,7 +1158,7 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
     </svg>
   </button>
 
-  <button class="btn primary" type="button" onclick="window.print()">
+  <button class="btn primary" type="button" data-print-lesson>
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-3a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v3a2 2 0 0 1-2 2h-2M7 14h10v7H7v-7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
     </svg>
@@ -1150,7 +1166,8 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
   </button>
 </div>
 
-        <nav class="icon-rail" aria-label="Lesson shortcuts">
+        <button class="outline-toggle btn" aria-expanded="false" aria-controls="outline">Lesson sections ↓</button>
+        <nav id="outline" class="icon-rail" aria-label="Lesson shortcuts">
           <button class="icon-chip is-active" type="button" data-jump="#s1" data-section-nav="s1" aria-current="true"><span class="nav-mark" aria-hidden="true"></span><span>Learn</span></button>
           <button class="icon-chip" type="button" data-jump="#s2" data-section-nav="s2"><span class="nav-mark" aria-hidden="true"></span><span>Observe</span></button>
           <button class="icon-chip" type="button" data-jump="#s3" data-section-nav="s3"><span class="nav-mark" aria-hidden="true"></span><span>Habitats</span></button>
@@ -1163,9 +1180,10 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
       <!-- 🖼️ HERO (IMAGE ONLY)                      -->
       <!-- - No copy overlay                          -->
       <!-- ========================================= -->
+      <div class="opening">
       <section class="hero" aria-label="Lesson hero">
         <div class="hero-media" data-hero-media role="img" aria-label="A forest habitat with plants and animals">
-  <img class="print-img" data-hero-print src="assets/images/elephant.png" alt="Black and white printable hero image">
+  <img class="print-img" data-hero-print alt="Black and white printable hero image">
         </div>
       </section>
 
@@ -1174,6 +1192,7 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
 <!-- ========================================= -->
 <section class="hero-copy" aria-label="Lesson overview">
   <div class="hero-copy-inner">
+    <div class="eyebrow no-print" id="subjectLabel"></div>
 
     <!-- Kicker pills (THIS is the only kicker container) -->
     <div class="kicker" data-hero-kicker>
@@ -1185,6 +1204,8 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
 
     <h1 class="h1" data-hero-title>Plants &amp; Animals</h1>
 
+    <p class="objective no-print"></p>
+    <button class="action no-print" data-jump="#s1">Start reading ↓</button>
     <p class="lede" data-hero-lede>
       This page is designed like a premium educational website — but when you print it,
       it becomes a clean worksheet. Read each section, study the images, then answer in
@@ -1241,6 +1262,8 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
 </section>
 
       <!-- ========================================= -->
+</div>
+<div class="worknote no-print"><span id="saveState" role="status">Answers save in this browser.</span> Teacher Mode shows keys on screen and in print. Anyone here can switch it on.</div>
 <!-- 🌿 SECTION 1 — WHAT MAKES SOMETHING ALIVE -->
 <!-- ========================================= -->
 <section class="section" id="s1" aria-label="What makes something alive" data-section="s1">
@@ -1250,7 +1273,7 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
       radial-gradient(600px 300px at 20% 20%, rgba(255,255,255,.18), transparent 60%),
       linear-gradient(180deg, rgba(0,0,0,.06), rgba(0,0,0,.34)),
       var(--img-plants);">
-      <img class="print-img" data-print="s1" src="assets/images/ladybug.png" alt="Black and white printable image for section 1">
+      <img class="print-img" data-print="s1" alt="Black and white printable image for section 1">
       <span class="pill chip" data-chip="s1">Section 1</span>
     </div>
 
@@ -1309,7 +1332,7 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
       radial-gradient(600px 300px at 20% 20%, rgba(255,255,255,.18), transparent 60%),
       linear-gradient(180deg, rgba(0,0,0,.06), rgba(0,0,0,.34)),
       var(--img-animals);">
-      <img class="print-img" data-print="s2" src="assets/images/tiger.png" alt="Black and white printable image for section 2">
+      <img class="print-img" data-print="s2" alt="Black and white printable image for section 2">
       <span class="pill chip" data-chip="s2">Section 2</span>
     </div>
 
@@ -1378,7 +1401,7 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
       radial-gradient(600px 300px at 20% 20%, rgba(255,255,255,.18), transparent 60%),
       linear-gradient(180deg, rgba(0,0,0,.06), rgba(0,0,0,.34)),
       var(--img-habitat);">
-      <img class="print-img" data-print="s3" src="assets/images/habitat.png" alt="Black and white printable image for section 3">
+      <img class="print-img" data-print="s3" alt="Black and white printable image for section 3">
       <span class="pill chip" data-chip="s3">Section 3</span>
     </div>
 
@@ -1437,7 +1460,7 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
       radial-gradient(600px 300px at 20% 20%, rgba(255,255,255,.18), transparent 60%),
       linear-gradient(180deg, rgba(0,0,0,.06), rgba(0,0,0,.34)),
       var(--img-adapt);">
-      <img class="print-img" data-print="s4" src="assets/images/zebra.png" alt="Black and white printable image for section 4">
+      <img class="print-img" data-print="s4" alt="Black and white printable image for section 4">
       <span class="pill chip" data-chip="s4">Section 4</span>
     </div>
 
@@ -1496,7 +1519,7 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
       radial-gradient(600px 300px at 20% 20%, rgba(255,255,255,.18), transparent 60%),
       linear-gradient(180deg, rgba(0,0,0,.06), rgba(0,0,0,.34)),
       var(--img-review);">
-      <img class="print-img" data-print="s5" src="assets/images/butterfly.png" alt="Black and white printable image for section 5">
+      <img class="print-img" data-print="s5" alt="Black and white printable image for section 5">
       <span class="pill chip" data-chip="s5">Section 5</span>
     </div>
 
@@ -1562,7 +1585,110 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
       <!-- ========================================= -->
 
     </div>
+    <footer class="site-footer no-print" aria-label="BioSphere Kids source and limits">
+      <div class="site-footer__inner">
+        <span>BioSphere Kids / SV2 snapshot. Source-backed from imported lesson files and local project metadata.</span>
+        <span>
+          <a href="source-manifest.json">Source manifest</a>
+          <span aria-hidden="true"> · </span>
+          <a href="lessons/manifest.json">Lesson manifest</a>
+          <span aria-hidden="true"> · </span>
+          <a href="sitemap.xml">Sitemap</a>
+        </span>
+      </div>
+    </footer>
   </main>
+
+  <aside class="site-menu no-print" data-site-menu aria-hidden="true">
+    <div class="site-menu__scrim" data-menu-scrim></div>
+    <nav class="site-menu__panel" aria-label="BioSphere Kids menu">
+      <div class="site-menu__head">
+        <div>
+          <p>BIOSPHERE GUIDE</p>
+          <strong>Lesson map</strong>
+        </div>
+        <button type="button" data-menu-close aria-label="Close menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <a href="#top">Top of lesson</a>
+      <a href="#s1">Learn</a>
+      <a href="#s2">Observe</a>
+      <a href="#s3">Habitats</a>
+      <a href="#s4">Adapt</a>
+      <a href="#s5">Review</a>
+      <a href="source-manifest.json">Source manifest</a>
+      <button type="button" data-open-assistant data-suggest="What does this assistant know?">Ask the assistant</button>
+    </nav>
+  </aside>
+
+  <section class="focus-mode no-print wm-transition-focus" data-focus-modal aria-hidden="true" role="dialog" aria-modal="true" aria-label="Focus Mode">
+    <button class="focus-mode__backdrop" type="button" data-focus-close aria-label="Exit Focus Mode"></button>
+    <article class="focus-mode__panel wm-motion-surface">
+      <button class="focus-mode__close" type="button" data-focus-close aria-label="Exit Focus Mode">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="focus-mode__scroll" data-focus-scroll>
+        <div class="focus-mode__content" data-focus-content></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="assistant-modal no-print" data-assistant-modal aria-hidden="true" role="dialog" aria-modal="true" aria-label="Ask BioSphere Kids">
+    <div class="assistant-panel">
+      <header class="assistant-head assistant-topbar wm-motion-surface wm-assistant-chrome">
+        <div>
+          <p>BIOSPHERE GUIDE</p>
+          <h2>Ask BioSphere Kids</h2>
+        </div>
+        <button type="button" data-close-assistant>Close</button>
+      </header>
+      <div class="assistant-body" data-assistant-body>
+        <div class="conversation" data-conversation>
+          <article class="message message--assistant">
+            <p>What makes you curious? Tell me what you like, or ask about a lesson. I can’t see your saved answers.</p>
+            <div class="quick-prompts">
+              <button type="button" data-suggest="Help me choose a lesson">Help me choose</button>
+              <button type="button" data-suggest="What lessons are included?">Lesson list</button>
+              <button type="button" data-suggest="Can I print this?">Print</button>
+              <button type="button" data-suggest="What does teacher mode do?">Teacher mode</button>
+              <button type="button" data-suggest="Where do answers come from?">Sources</button>
+            </div>
+          </article>
+        </div>
+      </div>
+      <form class="assistant-composer wm-motion-surface wm-assistant-chrome" data-ask-form>
+        <div class="guide-tools" hidden>
+          <button type="button" id="talk">Talk</button>
+          <button type="button" id="listen" aria-pressed="false">Read aloud</button>
+          <button type="button" id="localSettings" aria-expanded="false" aria-controls="modelPanel">Local AI</button>
+        </div>
+        <div id="voiceState" role="status"></div>
+        <div id="modelPanel" hidden>
+          <p>Optional Qwen 2.5 · 1.5B helps choose lesson passages on this device. Download from Hugging Face with a grown-up. Questions stay here. The guide works without it.</p>
+          <button type="button" id="downloadAI">Download local AI · 753 MB</button>
+          <button type="button" id="stopAI" hidden>Cancel setup</button>
+          <button type="button" id="removeAI" hidden>Remove model</button>
+          <p id="aiState" role="status">Built-in guide ready</p>
+        </div>
+        <label for="biosphereAskInput">Message</label>
+        <div class="composer-row">
+          <textarea id="biosphereAskInput" name="question" maxlength="500" rows="2" autocomplete="off" placeholder="Ask a question or tell me what you like…"></textarea>
+          <button type="submit" aria-label="Ask BioSphere Kids">↑</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div class="surface-runtime-hero-signals no-print" hidden>
+    <span class="hero-image" data-slide="1">assets/images/elephant.png</span>
+    <span class="hero-image" data-slide="2">assets/images/tiger.png</span>
+    <span class="hero-image" data-slide="3">assets/images/habitat.png</span>
+  </div>
 
   
   <!-- ✅ STOP HERE: BODY layer only (waiting for Script instructions) -->
@@ -1580,6 +1706,10 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
   ========================= */
   const $  = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  function readLocal(key){
+    try { return localStorage.getItem(key); }
+    catch { $("#saveState").textContent = "Storage unavailable. Answers will not be saved."; return null; }
+  }
   const safeParse = (s, fallback) => { try { return JSON.parse(s); } catch { return fallback; } };
 
   /* =========================
@@ -1634,7 +1764,7 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
   /* =========================
      🧑‍🏫 TEACHER MODE
   ========================= */
-  function setTeacherMode(on){
+  function setTeacherMode(on, persist = true){
     document.body.classList.toggle("teacher-mode", !!on);
     const btn = $("#teacherToggle");
     if (btn){
@@ -1646,6 +1776,8 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
         btn.textContent = on ? "Teacher Mode: ON" : "Teacher Mode";
       }
     }
+    if (!on) document.dispatchEvent(new Event("student-mode"));
+    if (!persist) return;
     try { localStorage.setItem(MODE_KEY, on ? "1" : "0"); } catch {}
   }
 
@@ -1653,8 +1785,8 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
     const btn = $("#teacherToggle");
     if (!btn) return;
 
-    const stored = (localStorage.getItem(MODE_KEY) || "0") === "1";
-    setTeacherMode(stored);
+    const stored = readLocal(MODE_KEY) === "1";
+    setTeacherMode(stored, false);
 
     btn.addEventListener("click", () => {
       const isOn = document.body.classList.contains("teacher-mode");
@@ -1674,24 +1806,29 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
   function loadAutosaveData(lessonId){
     const key = answersKeyFor(lessonId);
     AUTOSAVE.lessonId = lessonId;
-    AUTOSAVE.data = safeParse(localStorage.getItem(key), {});
+    AUTOSAVE.data = safeParse(readLocal(key), {}) || {};
   }
 
   function saveAutosaveData(){
     if (!AUTOSAVE.lessonId) return;
     const key = answersKeyFor(AUTOSAVE.lessonId);
-    try { localStorage.setItem(key, JSON.stringify(AUTOSAVE.data)); } catch {}
+    try { localStorage.setItem(key, JSON.stringify(AUTOSAVE.data));
+      $("#saveState").textContent = "Saved in this browser.";
+    } catch { $("#saveState").textContent = "Could not save. Keep this page open."; }
   }
 
   function initAutosave(lessonId){
     loadAutosaveData(lessonId);
 
-    const textareas = $$("textarea.answer");
+    const textareas = $$(".shell textarea.answer");
 
     // Ensure stable IDs + load values for THIS lesson
     textareas.forEach((ta, i) => {
       if (!ta.id) ta.id = `ans-${String(i + 1).padStart(2, "0")}`;
-      if (AUTOSAVE.data[ta.id] != null) ta.value = AUTOSAVE.data[ta.id];
+      ta.value = AUTOSAVE.data[ta.id] ?? "";
+      const box = ta.closest(".prompt");
+      box.hidden = box.dataset.legacy === "true" && !ta.value;
+      ta.setAttribute("aria-label", ta.closest(".prompt").querySelector(".label").innerText + " " + ta.placeholder);
     });
 
     // Bind one shared input handler ONCE (event delegation)
@@ -1766,7 +1903,8 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
           NAV_TARGET_HOLD = null;
         }, 1200);
 
-        el.scrollIntoView({ behavior:"smooth", block:"start" });
+        el.tabIndex = -1; el.focus({preventScroll:true});
+        el.scrollIntoView({ behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block:"start" });
       });
     });
   }
@@ -1863,10 +2001,7 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
       const img = normalizePexelsImageUrl(hero.screenImage, 1600);
       logImageAttempt("Hero screenImage", img);
 
-      heroMedia.style.backgroundImage =
-        `linear-gradient(180deg, rgba(0,0,0,.06), rgba(0,0,0,.38)), url("${img}")`;
-      heroMedia.style.backgroundSize = "cover";
-      heroMedia.style.backgroundPosition = "center";
+      showPhoto(heroMedia, img, hero.printImage, hero.ariaLabel);
     }
 
     // Print image
@@ -1884,12 +2019,7 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
       const img = normalizePexelsImageUrl(section.screenImage, 1400);
       logImageAttempt(`Section ${section.id} screenImage`, img);
 
-      media.style.backgroundImage =
-        `radial-gradient(600px 300px at 20% 20%, rgba(255,255,255,.18), transparent 60%), ` +
-        `linear-gradient(180deg, rgba(0,0,0,.06), rgba(0,0,0,.34)), ` +
-        `url("${img}")`;
-      media.style.backgroundSize = "cover";
-      media.style.backgroundPosition = "center";
+      showPhoto(media, img, section.printImage, section.ariaLabel || section.title);
     }
 
     // Print image
@@ -1926,6 +2056,11 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
 
       const root = document.getElementById(s.id);
       if (!root) return;
+      root.setAttribute("aria-label",s.title);
+      root.querySelector(".media").removeAttribute("data-observation");
+      const name = s.id.slice(1) + ". " + s.title;
+      $(`[data-section-nav="${s.id}"] span:last-child`).textContent = name;
+      $(`.site-menu a[href="#${s.id}"]`).textContent = name;
 
       // Chip label (optional)
       const chip = root.querySelector("[data-chip]");
@@ -1936,16 +2071,15 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
       if (h2 && s.title) h2.textContent = s.title;
       if (lede && s.lede) lede.textContent = s.lede;
 
-      // Callout (only present in some sections)
-      const calloutP = root.querySelector(".callout p");
-      if (calloutP){
-        if (s.callout){
-          calloutP.innerHTML = `<strong>Website on screen, worksheet on paper:</strong> ${s.callout}`;
-          calloutP.closest(".callout").style.display = "";
-        } else {
-          // If the template has a callout but the lesson doesn't, hide it
-          calloutP.closest(".callout").style.display = "none";
-        }
+      // Callouts may appear in any section.
+      root.querySelector(".callout")?.remove();
+      if (s.callout) {
+        const aside = document.createElement("aside");
+        aside.className = "callout";
+        const note = document.createElement("p");
+        note.textContent = s.callout;
+        aside.append(note);
+        root.querySelector(".mini").before(aside);
       }
 
       // Cards
@@ -1965,38 +2099,16 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
       // Prompts
       const prompts = root.querySelectorAll(".prompt");
 
-      if (s.prompt && prompts[0]){
-        const label = prompts[0].querySelector(".label span");
-        const hint  = prompts[0].querySelector(".label .hint");
-        const ta    = prompts[0].querySelector("textarea.answer");
-        const tk    = prompts[0].querySelector(".teacher");
-        if (label) label.textContent = s.prompt.label || "";
-        if (hint)  hint.textContent  = s.prompt.hint || "";
-        if (ta)    ta.setAttribute("placeholder", s.prompt.placeholder || "");
-        if (tk)    tk.textContent = s.prompt.teacherKey || "";
-      }
-
-      if (s.promptE && prompts[0]){
-        const label = prompts[0].querySelector(".label span");
-        const hint  = prompts[0].querySelector(".label .hint");
-        const ta    = prompts[0].querySelector("textarea.answer");
-        const tk    = prompts[0].querySelector(".teacher");
-        if (label) label.textContent = s.promptE.label || "";
-        if (hint)  hint.textContent  = s.promptE.hint || "";
-        if (ta)    ta.setAttribute("placeholder", s.promptE.placeholder || "");
-        if (tk)    tk.textContent = s.promptE.teacherKey || "";
-      }
-
-      if (s.promptF && prompts[1]){
-        const label = prompts[1].querySelector(".label span");
-        const hint  = prompts[1].querySelector(".label .hint");
-        const ta    = prompts[1].querySelector("textarea.answer");
-        const tk    = prompts[1].querySelector(".teacher");
-        if (label) label.textContent = s.promptF.label || "";
-        if (hint)  hint.textContent  = s.promptF.hint || "";
-        if (ta)    ta.setAttribute("placeholder", s.promptF.placeholder || "");
-        if (tk)    tk.textContent = s.promptF.teacherKey || "";
-      }
+      const questions = [s.prompt || s.promptE, s.promptF];
+      prompts.forEach((box, i) => {
+        const question = questions[i];
+        // Older Habitats pages exposed an extra template field. Keep any saved notes.
+        box.dataset.legacy = String(!question);
+        box.querySelector(".label span").textContent = question?.label || "Earlier notes";
+        box.querySelector(".hint").textContent = question?.hint || "";
+        box.querySelector("textarea").placeholder = question?.placeholder || "";
+        box.querySelector(".teacher").textContent = question?.teacherKey || "";
+      });
     });
   }
 
@@ -2008,7 +2120,7 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
   function setURLLesson(id){
     const p = new URLSearchParams(location.search);
     p.set("lesson", id);
-    history.replaceState(null, "", `${location.pathname}?${p.toString()}`);
+    history.replaceState(null, "", `${location.pathname}?${p.toString()}${location.hash}`);
   }
 
     /* =========================
@@ -2024,9 +2136,15 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
     const lessons = manifest.lessons || [];
     const defaultId = manifest.defaultLessonId || (lessons[0] && lessons[0].id);
 
-    const stored = localStorage.getItem(LESSON_KEY);
-    const urlId = getLessonFromURL();
-    const startId = urlId || stored || defaultId;
+    const stored = readLocal(LESSON_KEY);
+    const startId = getLessonFromURL() || (location.hash.match(/^#s[1-5]$/) && (stored || defaultId));
+    if (!startId || !lessons.some(l => l.id === startId)) {
+      await showLibrary(manifest, stored, Boolean(startId));
+      return;
+    }
+
+    const entry = lessons.find(l => l.id === startId);
+    $("#subjectLabel").textContent = manifest.subjects.find(s => s.id === entry.subjectId).label;
 
     const sel = $("#lessonSelect");
 
@@ -2036,7 +2154,7 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
       lessons.forEach((l) => {
         const opt = document.createElement("option");
         opt.value = l.id;
-        opt.textContent = l.label || l.id;
+        opt.textContent = manifest.subjects.find(s => s.id === l.subjectId).label + " · " + l.label;
         sel.appendChild(opt);
       });
 
@@ -2077,6 +2195,10 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
   }
 
   async function loadLesson(id, lessons, meta = {}){
+    if (meta.source !== "boot") {
+      location.assign("?lesson=" + encodeURIComponent(id));
+      return;
+    }
     if (LESSON_LOADING) return; // ✅ prevent race conditions
     LESSON_LOADING = true;
 
@@ -2095,30 +2217,38 @@ body[data-lesson="lesson-03"] img.print-img[data-print="s3"]{
 
       // ✅ Update UI selection IMMEDIATELY
       CURRENT_LESSON_ID = entry.id;
-document.body.setAttribute("data-lesson", entry.id);
+      document.body.setAttribute("data-lesson", entry.id);
       if (sel) sel.value = entry.id;
 
-      // Persist + URL
-      try { localStorage.setItem(LESSON_KEY, entry.id); } catch {}
-      setURLLesson(entry.id);
+      // Retain old section bookmarks on bare URLs.
+
+      if (!getLessonFromURL()) setURLLesson(entry.id);
 
       // Fetch + apply
       const lesson = await fetchJSON(entry.file);
+      $(".shell").hidden = false;
+      $("#loading").hidden = true;
       applyLesson(lesson);
+      try { localStorage.setItem(LESSON_KEY, entry.id); } catch {}
+      document.title = lesson.meta.title + " · BioSphere Kids";
+      $(".objective").textContent = lesson.heroCopy.learningTargets[0];
+      document.dispatchEvent(new CustomEvent("guide-sources", {detail:[lesson]}));
+      document.dispatchEvent(new Event("lesson-ready"));
 
       // Autosave is lesson-aware
       initAutosave(entry.id);
+      if (/^#s[1-5]$/.test(location.hash)) $(location.hash)?.scrollIntoView();
 
       // ✅ Re-assert dropdown after DOM updates
       if (sel) sel.value = entry.id;
 
     } catch (e){
-      console.warn("loadLesson failed:", e);
+      throw e;
     } finally{
       LESSON_LOADING = false;
       if (sel)  sel.disabled  = false;
-      if (prev) prev.disabled = false;
-      if (next) next.disabled = false;
+      if (prev) prev.disabled = id === lessons[0].id;
+      if (next) next.disabled = id === lessons.at(-1).id;
     }
   }
 
@@ -2126,6 +2256,9 @@ document.body.setAttribute("data-lesson", entry.id);
      ✅ BOOT
   ========================= */
   async function boot(){
+    $(".outline-toggle").onclick = event => {
+      event.currentTarget.setAttribute("aria-expanded", $("#outline").classList.toggle("expanded"));
+    };
     initTeacherToggle();
     initJumpNav();
     initSectionNav();
@@ -2134,7 +2267,9 @@ document.body.setAttribute("data-lesson", entry.id);
       await initLessons();
     } catch (e) {
       console.warn("Lesson engine failed:", e);
-      initAutosave("lesson-01");
+      $(".shell").hidden = true;
+      $("#loading").hidden = false;
+      $("#loading").innerHTML = 'Could not open this page. <a href="./">Return to the lesson library</a>';
     }
   }
 
@@ -2145,5 +2280,7 @@ document.body.setAttribute("data-lesson", entry.id);
   }
 })();
 </script>
+<script src="guide/generated/entry.js"></script>
+<script src="script.js?v=0.2.0-rc.1"></script>
 </body>
 </html>

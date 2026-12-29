@@ -1,0 +1,47 @@
+{
+  "challenge": "9fe2b4",
+  "result": [
+    {
+      "origin": "http://127.0.0.1:4186/",
+      "path": "index.css",
+      "hash": "b57180b042cc88de2ac01100e1e000b1dcd13663620bd9d916b8def55b90dcf9",
+      "mode": "original",
+      "color": "rgb(7, 87, 57)"
+    },
+    {
+      "origin": "http://127.0.0.1:4186/",
+      "path": "index.css",
+      "hash": "b57180b042cc88de2ac01100e1e000b1dcd13663620bd9d916b8def55b90dcf9",
+      "mode": "challenge",
+      "color": "rgb(159, 226, 180)"
+    },
+    {
+      "origin": "http://127.0.0.1:4186/",
+      "path": "index.css",
+      "hash": "b57180b042cc88de2ac01100e1e000b1dcd13663620bd9d916b8def55b90dcf9",
+      "mode": "disconnected",
+      "color": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "origin": "http://127.0.0.1:8272/",
+      "path": "assets/tokens.css",
+      "hash": "221d452ae822cec7b5f0f55e0d3901268e74daf7b9f0bdee5d83432cef88d788",
+      "mode": "original",
+      "color": "rgb(7, 87, 57)"
+    },
+    {
+      "origin": "http://127.0.0.1:8272/",
+      "path": "assets/tokens.css",
+      "hash": "221d452ae822cec7b5f0f55e0d3901268e74daf7b9f0bdee5d83432cef88d788",
+      "mode": "challenge",
+      "color": "rgb(159, 226, 180)"
+    },
+    {
+      "origin": "http://127.0.0.1:8272/",
+      "path": "assets/tokens.css",
+      "hash": "221d452ae822cec7b5f0f55e0d3901268e74daf7b9f0bdee5d83432cef88d788",
+      "mode": "disconnected",
+      "color": "rgba(0, 0, 0, 0)"
+    }
+  ]
+}

@@ -28,7 +28,7 @@ const crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '..');
 const LOG_DIR = path.join(ROOT, 'logs', 'hashes');
 
-const EXCLUDE_DIRS = new Set(['logs', 'node_modules', '.git', '.vscode']);
+const EXCLUDE_DIRS = new Set(['logs', 'node_modules', '.git', '.vscode', '.netlify', '.herenow']);
 const EXCLUDE_FILES = new Set(['.env', '.DS_Store']);
 const EXCLUDE_PREFIXES = ['.'];
 
